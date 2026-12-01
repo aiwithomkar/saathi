@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "Saathi · Your work companion",
+  "short_name": "Saathi",
+  "description": "Your service job, one clear step at a time.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#165b45",
+  "icons": [{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

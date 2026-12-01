@@ -1,0 +1,10 @@
+import type { Job, ScreenName } from '../shared/types';
+export type { AppState, Job, JobStep, CallRecord, Capabilities, Earning, ScreenName, ScreenCommand, StepId } from '../shared/types';
+export type { SessionState as Session, CallPurpose as Purpose } from '../shared/types';
+export type JobScreenName = Exclude<ScreenName, 'calls' | 'earnings'>;
+export type Tab = 'today' | 'calls' | 'earnings';
+export const STAGES: { id: JobScreenName; label: string }[] = [{ id: 'job', label: 'Details' }, { id: 'arrival', label: 'Arrival' }, { id: 'cleaning', label: 'Cleaning' }, { id: 'payment', label: 'Finish' }];
+export const stageForJob = (job: Job): JobScreenName => job.status === 'assigned' ? 'job' : job.status === 'arrival_pending' ? 'arrival' : job.status === 'in_progress' ? 'cleaning' : 'payment';
+export const money = (n: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+export const hasPhoto = (job: Job, step: string) => job.steps.some(s => s.id === step && s.status !== 'pending' && Boolean(s.photoUrl));
+export const locationSaved = (job: Job) => Boolean(job.location && (job.location.status === 'simulated' || (job.location.status === 'captured' && Number.isFinite(job.location.latitude) && Number.isFinite(job.location.longitude))));
