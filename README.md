@@ -2,7 +2,11 @@
 
 Bilingual field-service companion with a React worker UI, Express API, InsForge storage and Bolna voice tools.
 
-A worker follows a service assignment from arrival through photo checkpoints, billing and completion. A presenter can review progress. The app shares the same next-step rules between the screen and voice tools.
+![Saathi worker view showing a synthetic service assignment and the next checkpoint](docs/worker-assignment.png)
+
+## Follow an assignment
+
+A worker sees the next permitted step in the chosen language. Arrival and photo evidence advance the job toward billing. The presenter sees the resulting service state. The screenshot uses a fictional assignment supplied to the worker UI.
 
 ## Run locally
 
